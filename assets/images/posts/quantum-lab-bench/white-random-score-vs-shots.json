@@ -1,0 +1,31 @@
+{
+  "source": "reports/white_least_squares_shot_budget_20261124/summary.json",
+  "source_sha256": "db3769a4e1a8165fd1986e064b7919f6e2273f1bc64a6ce94f0c6c21312c35ad",
+  "method": "Original three-start bounded least-squares fitting and pulse synthesis; pulse family and piece count matched to the original saved waveforms.",
+  "subset_rule": "Nested round-robin prefixes of recorded 100-shot calls at 100 preselected random settings.",
+  "cards": [
+    1,
+    6,
+    9,
+    13,
+    19,
+    22,
+    23,
+    25,
+    27,
+    28
+  ],
+  "shots_per_card": [
+    2000,
+    10000,
+    50000,
+    100000
+  ],
+  "score_percent": [
+    50.0,
+    57.333333333333336,
+    70.0,
+    72.66666666666667
+  ],
+  "limitations": "One saved device and measurement realization per card; no error bars or agent action/CPU caps. 100,000-shot endpoint reuses the original saved scores."
+}

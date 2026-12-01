@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 245" role="img" aria-labelledby="title desc">
+<title id="title">A qubit with an unidentifiable control sign</title>
+<desc id="desc">Start in zero, evolve under H sub s of t equals s u of t X plus v of t Z, and measure in the Z basis. The sign s is unknown. Either sign produces the same zero and one measurement probabilities for every control waveform.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#668697"/></marker></defs>
+<rect width="1000" height="245" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#34434d">
+<path d="M 80 125 H 920" stroke="#8ca2b0" stroke-width="2.5"/>
+<rect x="70" y="91" width="105" height="68" rx="5" fill="#f0f8f2" stroke="#95b9a1" stroke-width="1.8"/>
+<text x="122" y="137" text-anchor="middle" font-family="Georgia, serif" font-size="33" fill="#348056">|0⟩</text>
+<path d="M 285 55 H 585" stroke="#668697" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="435" y="40" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="27">t</text>
+<rect x="260" y="80" width="350" height="90" rx="5" fill="#f0f7fb" stroke="#8eb2c8" stroke-width="1.8"/>
+<text x="435" y="134" text-anchor="middle" font-family="Georgia, serif" font-size="29">H<tspan baseline-shift="sub" font-size="20">s</tspan>(t) = s <tspan fill="#168bd2">u(t)</tspan> X + <tspan fill="#ee7548">v(t)</tspan> Z</text>
+<text x="435" y="210" text-anchor="middle" font-size="22">s ∈ {−1, +1} is unknown</text>
+<rect x="690" y="91" width="110" height="68" rx="5" fill="#f0f8f2" stroke="#95b9a1" stroke-width="1.8"/>
+<path d="M 705 136 A 20 20 0 0 1 745 136 M 725 136 L 739 115" fill="none" stroke="#348056" stroke-width="2"/>
+<text x="769" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#348056">Z</text>
+<text x="895" y="112" text-anchor="middle" font-size="24" fill="#b75937">0 or 1</text>
+</g></svg>

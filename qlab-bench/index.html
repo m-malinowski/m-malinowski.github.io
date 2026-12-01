@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Quantum Lab Bench evaluates AI models on puzzles and control tasks typical in a quantum computing lab.">
+  <title>Quantum Lab Bench</title>
+  <link rel="canonical" href="https://m-malinowski.github.io/qlab-bench/">
+  <link rel="stylesheet" href="styles.css?v=20261201-related-work">
+  <link rel="stylesheet" href="citation.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a href="./" class="wordmark">Quantum Lab Bench</a>
+      <nav class="page-nav" aria-label="Page sections">
+        <a href="/">Reading the quantum</a>
+        <a href="#results-title">Results</a>
+        <a href="#method-title">Methodology</a>
+        <a href="#detail-title">Details</a>
+        <a href="/2026/12/01/quantum-lab-bench.html">Blog</a>
+      </nav>
+    </header>
+
+    <main class="article" id="main-content">
+<section id="page-title" class="intro">
+<h1>Quantum Lab Bench</h1>
+<p>Quantum Lab Bench evaluates AI agents on their ability to solve challenging system identification and control tasks typical in a quantum computing lab.</p>
+</section>
+<div class="hero-animation">
+  <iframe src="animations/notebook-sketch-animation-white.html" title="Animation of an AI agent controlling a quantum system" sandbox="allow-scripts"></iframe>
+</div>
+
+<nav class="resource-links" aria-label="Benchmark resources">
+  <a href="/2026/12/01/quantum-lab-bench.html"><img src="blog-logo.png" width="26" height="26" alt=""><span>Blog post with all the details</span></a>
+  <a href="https://huggingface.co/datasets/ekwilibrator/quantum-lab-bench"><img src="huggingface.svg" width="26" height="26" alt=""><span>Hugging Face</span></a>
+  <a href="results.json"><span>Aggregate results (JSON)</span></a>
+</nav>
+
+<p><em>Disclaimers: Quantum Lab Bench is a personal side project, and definitely does not reflect the views of my employer (IonQ).</em></p>
+<p><em>Furthermore, <strong>the primary goal is not to assign scores to agents, but to document the process and the nuances of frontier AI eval design</strong>. Thus, I recommend you enjoy it as a <a href="/2026/12/01/quantum-lab-bench.html">blog post</a>, which describes the backstory, the challenges, and the caveats in great detail</em></p>
+<section id="results-title" class="results">
+<h2>Headline results</h2>
+<figure class="figure"><div class="bar-chart" role="img" aria-label="GPT-6.1 Sol 96.1%; Claude Opus 5.5 82.3%; GPT-6.1 Terra 75.0%; GPT-5.6 Sol 69.9%; Claude Haiku 5.5 44.6%; GPT-6 Luna 27.6%; DeepSeek V4.1 Flash 27.6%; GPT-5.6 Luna 25.9%"><div class="plot"><div class="y-axis" aria-hidden="true"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div><div class="plot-area"><div class="grid"></div><div class="bars">
+<div class="column" style="--score:96.1%"><b>96.1%</b><div class="bar openai"></div></div>
+<div class="column" style="--score:82.3%"><b>82.3%</b><div class="bar anthropic"></div></div>
+<div class="column" style="--score:74.95934959349594%"><b>75.0%</b><div class="bar openai"></div></div>
+<div class="column" style="--score:69.91869918699187%"><b>69.9%</b><div class="bar openai"></div></div>
+<div class="column" style="--score:44.6%"><b>44.6%</b><div class="bar anthropic"></div></div>
+<div class="column" style="--score:27.6%"><b>27.6%</b><div class="bar openai"></div></div>
+<div class="column" style="--score:27.6%"><b>27.6%</b><div class="bar deepseek"></div></div>
+<div class="column" style="--score:25.9%"><b>25.9%</b><div class="bar openai"></div></div>
+</div></div></div><div class="x-labels">
+<div><img src="openai.svg" alt=""><span>GPT-6.1<br>Sol<small class="thinking-level">(med)</small></span></div>
+<div><img src="anthropic.svg" alt=""><span>Claude<br>Opus 5.5<small class="thinking-level">(med)</small></span></div>
+<div><img src="openai.svg" alt=""><span>GPT-6.1<br>Terra<small class="thinking-level">(med)</small></span></div>
+<div><img src="openai.svg" alt=""><span>GPT-5.6<br>Sol<small class="thinking-level">(med)</small></span></div>
+<div><img src="anthropic.svg" alt=""><span>Claude<br>Haiku 5.5<small class="thinking-level">(med)</small></span></div>
+<div><img src="openai.svg" alt=""><span>GPT-6<br>Luna<small class="thinking-level">(med)</small></span></div>
+<div><img src="deepseek.svg" alt=""><span>DeepSeek<br>V4.1 Flash<small class="thinking-level">(high)</small></span></div>
+<div><img src="openai.svg" alt=""><span>GPT-5.6<br>Luna<small class="thinking-level">(med)</small></span></div>
+</div></div><table class="mobile-score-table"><thead><tr><th scope="col">Model</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Sol <small class="thinking-level">(med)</small></th><td>96.1%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Opus 5.5 <small class="thinking-level">(med)</small></th><td>82.3%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Terra <small class="thinking-level">(med)</small></th><td>75.0%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Sol <small class="thinking-level">(med)</small></th><td>69.9%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Haiku 5.5 <small class="thinking-level">(med)</small></th><td>44.6%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6 Luna <small class="thinking-level">(med)</small></th><td>27.6%</td></tr><tr><th scope="row"><img src="deepseek.svg" alt="">DeepSeek V4.1 Flash <small class="thinking-level">(high)</small></th><td>27.6%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Luna <small class="thinking-level">(med)</small></th><td>25.9%</td></tr></tbody></table></figure>
+
+</section>
+<div class="cost-section">
+<h2 id="cost-title">Score and cost per card</h2>
+<figure class="figure scatter-figure"><div class="scatter-scroll"><svg class="desktop-scatter" viewBox="0 0 940 415" role="img" aria-label="Score versus cost per card; log cost scale"><title>Score versus cost per card</title><g class="scatter-grid">
+<path d="M76 330.0H875"/>
+<path d="M76 270.0H875"/>
+<path d="M76 210.0H875"/>
+<path d="M76 150.0H875"/>
+<path d="M76 90.0H875"/>
+<path d="M76 30.0H875"/>
+<path d="M91.43943977197017 30V330"/>
+<path d="M428.8582882006714 30V330"/>
+<path d="M766.2771366293726 30V330"/>
+</g><path class="scatter-axis" d="M76 30V330H875"/><g class="tick-labels">
+<text x="68" y="334.0" text-anchor="end">0</text>
+<text x="68" y="274.0" text-anchor="end">20</text>
+<text x="68" y="214.0" text-anchor="end">40</text>
+<text x="68" y="154.0" text-anchor="end">60</text>
+<text x="68" y="94.0" text-anchor="end">80</text>
+<text x="68" y="34.0" text-anchor="end">100</text>
+<text x="91.43943977197017" y="352" text-anchor="middle">$0.1</text>
+<text x="428.8582882006714" y="352" text-anchor="middle">$1</text>
+<text x="766.2771366293726" y="352" text-anchor="middle">$10</text>
+</g><text class="axis-title" x="475.5" y="392" text-anchor="middle">Cost per card (USD, log scale)</text><text class="axis-title" transform="translate(14 180.0) rotate(-90)" text-anchor="middle">Score (%)</text>
+<path class="scatter-leader" d="M493.07979061677025 41.69999999999999L503.57979061677025 44.499999999999986"/><text class="point-labels" x="508.07979061677025" y="45.69999999999999" text-anchor="start">GPT-6.1 Sol<tspan class="thinking-level" x="508.07979061677025" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="493.07979061677025" cy="41.69999999999999" r="13"/><image href="openai.svg" x="484.1097906167703" y="32.72999999999999" width="17.939999999999998" height="17.939999999999998"/><title>GPT-6.1 Sol (med): 96.1%, $1.55/card</title></g>
+<path class="scatter-leader" d="M836.336885767978 83.1L825.1368857679779 72.6"/><text class="point-labels" x="820.336885767978" y="68.1" text-anchor="end">Claude Opus 5.5<tspan class="thinking-level" x="820.336885767978" dy="13">(med)</tspan></text><g class="scatter-point anthropic"><circle cx="836.336885767978" cy="83.1" r="13"/><image href="anthropic.svg" x="827.3668857679779" y="74.13" width="17.939999999999998" height="17.939999999999998"/><title>Claude Opus 5.5 (med): 82.3%, $16.13/card</title></g>
+<path class="scatter-leader" d="M353.7877041579111 105.12195121951217L364.2877041579111 105.12195121951217"/><text class="point-labels" x="368.7877041579111" y="105.12195121951217" text-anchor="start">GPT-6.1 Terra<tspan class="thinking-level" x="368.7877041579111" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="353.7877041579111" cy="105.12195121951217" r="13"/><image href="openai.svg" x="344.81770415791107" y="96.15195121951217" width="17.939999999999998" height="17.939999999999998"/><title>GPT-6.1 Terra (med): 75.0%, $0.60/card</title></g>
+<path class="scatter-leader" d="M687.8232282803374 120.2439024390244L677.3232282803374 135.6439024390244"/><text class="point-labels" x="672.8232282803374" y="142.2439024390244" text-anchor="end">GPT-5.6 Sol<tspan class="thinking-level" x="672.8232282803374" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="687.8232282803374" cy="120.2439024390244" r="13"/><image href="openai.svg" x="678.8532282803374" y="111.2739024390244" width="17.939999999999998" height="17.939999999999998"/><title>GPT-5.6 Sol (med): 69.9%, $5.85/card</title></g>
+<path class="scatter-leader" d="M388.6425477597024 196.2L399.1425477597024 196.2"/><text class="point-labels" x="403.6425477597024" y="196.2" text-anchor="start">Claude Haiku 5.5<tspan class="thinking-level" x="403.6425477597024" dy="13">(med)</tspan></text><g class="scatter-point anthropic"><circle cx="388.6425477597024" cy="196.2" r="13"/><image href="anthropic.svg" x="379.6725477597024" y="187.23" width="17.939999999999998" height="17.939999999999998"/><title>Claude Haiku 5.5 (med): 44.6%, $0.76/card</title></g>
+<path class="scatter-leader" d="M160.3133692610188 247.2L156.11336926101882 269.59999999999997"/><text class="point-labels" x="154.3133692610188" y="279.2" text-anchor="end">GPT-6 Luna<tspan class="thinking-level" x="154.3133692610188" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="160.3133692610188" cy="247.2" r="13"/><image href="openai.svg" x="151.3433692610188" y="238.23" width="17.939999999999998" height="17.939999999999998"/><title>GPT-6 Luna (med): 27.6%, $0.16/card</title></g>
+<path class="scatter-leader" d="M91.43943977197017 247.2L88.63943977197017 229.7"/><text class="point-labels" x="87.43943977197017" y="222.2" text-anchor="start">DeepSeek V4.1 Flash<tspan class="thinking-level" x="87.43943977197017" dy="13">(high)</tspan></text><g class="scatter-point deepseek"><circle cx="91.43943977197017" cy="247.2" r="13"/><image href="deepseek.svg" x="82.46943977197017" y="238.23" width="17.939999999999998" height="17.939999999999998"/><title>DeepSeek V4.1 Flash (high): 27.6%, $0.10/card</title></g>
+<path class="scatter-leader" d="M193.01263425140763 252.3L205.61263425140763 260.7"/><text class="point-labels" x="211.01263425140763" y="264.3" text-anchor="start">GPT-5.6 Luna<tspan class="thinking-level" x="211.01263425140763" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="193.01263425140763" cy="252.3" r="13"/><image href="openai.svg" x="184.04263425140763" y="243.33" width="17.939999999999998" height="17.939999999999998"/><title>GPT-5.6 Luna (med): 25.9%, $0.20/card</title></g>
+</svg><svg class="mobile-scatter" viewBox="0 0 480 370" role="img" aria-label="Score versus cost per card; log cost scale"><title>Score versus cost per card</title><g class="scatter-grid">
+<path d="M45 280.0H455"/>
+<path d="M45 229.0H455"/>
+<path d="M45 178.0H455"/>
+<path d="M45 127.0H455"/>
+<path d="M45 76.0H455"/>
+<path d="M45 25.0H455"/>
+<path d="M52.92261615332637 25V280"/>
+<path d="M226.06620545966865 25V280"/>
+<path d="M399.209794766011 25V280"/>
+</g><path class="scatter-axis" d="M45 25V280H455"/><g class="tick-labels">
+<text x="37" y="284.0" text-anchor="end">0</text>
+<text x="37" y="233.0" text-anchor="end">20</text>
+<text x="37" y="182.0" text-anchor="end">40</text>
+<text x="37" y="131.0" text-anchor="end">60</text>
+<text x="37" y="80.0" text-anchor="end">80</text>
+<text x="37" y="29.0" text-anchor="end">100</text>
+<text x="52.92261615332637" y="302" text-anchor="middle">$0.1</text>
+<text x="226.06620545966865" y="302" text-anchor="middle">$1</text>
+<text x="399.209794766011" y="302" text-anchor="middle">$10</text>
+</g><text class="axis-title" x="250.0" y="342" text-anchor="middle">Cost per card (USD, log scale)</text><text class="axis-title" transform="translate(14 152.5) rotate(-90)" text-anchor="middle">Score (%)</text>
+<path class="scatter-leader" d="M259.0209188396443 34.94499999999999L269.5209188396443 37.74499999999999"/><text class="point-labels" x="274.0209188396443" y="38.94499999999999" text-anchor="start">6.1 Sol<tspan class="thinking-level" x="274.0209188396443" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="259.0209188396443" cy="34.94499999999999" r="9"/><image href="openai.svg" x="252.8109188396443" y="28.734999999999992" width="12.419999999999998" height="12.419999999999998"/><title>GPT-6.1 Sol (med): 96.1%, $1.55/card</title></g>
+<path class="scatter-leader" d="M435.1603543990875 70.13499999999999L423.9603543990875 59.63499999999999"/><text class="point-labels" x="419.1603543990875" y="55.13499999999999" text-anchor="end">Opus 5.5<tspan class="thinking-level" x="419.1603543990875" dy="13">(med)</tspan></text><g class="scatter-point anthropic"><circle cx="435.1603543990875" cy="70.13499999999999" r="9"/><image href="anthropic.svg" x="428.95035439908753" y="63.92499999999999" width="12.419999999999998" height="12.419999999999998"/><title>Claude Opus 5.5 (med): 82.3%, $16.13/card</title></g>
+<path class="scatter-leader" d="M187.54437885449755 88.85365853658536L198.04437885449755 88.85365853658536"/><text class="point-labels" x="202.54437885449755" y="88.85365853658536" text-anchor="start">6.1 Terra<tspan class="thinking-level" x="202.54437885449755" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="187.54437885449755" cy="88.85365853658536" r="9"/><image href="openai.svg" x="181.33437885449754" y="82.64365853658536" width="12.419999999999998" height="12.419999999999998"/><title>GPT-6.1 Terra (med): 75.0%, $0.60/card</title></g>
+<path class="scatter-leader" d="M358.95184429904674 101.70731707317071L348.45184429904674 117.10731707317072"/><text class="point-labels" x="343.95184429904674" y="123.70731707317071" text-anchor="end">5.6 Sol<tspan class="thinking-level" x="343.95184429904674" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="358.95184429904674" cy="101.70731707317071" r="9"/><image href="openai.svg" x="352.74184429904676" y="95.49731707317072" width="12.419999999999998" height="12.419999999999998"/><title>GPT-5.6 Sol (med): 69.9%, $5.85/card</title></g>
+<path class="scatter-leader" d="M205.42984303063577 166.26999999999998L215.92984303063577 166.26999999999998"/><text class="point-labels" x="220.42984303063577" y="166.26999999999998" text-anchor="start">Haiku 5.5<tspan class="thinking-level" x="220.42984303063577" dy="13">(med)</tspan></text><g class="scatter-point anthropic"><circle cx="205.42984303063577" cy="166.26999999999998" r="9"/><image href="anthropic.svg" x="199.21984303063576" y="160.05999999999997" width="12.419999999999998" height="12.419999999999998"/><title>Claude Haiku 5.5 (med): 44.6%, $0.76/card</title></g>
+<path class="scatter-leader" d="M88.26468259952154 209.62L84.06468259952153 232.02"/><text class="point-labels" x="82.26468259952154" y="241.62" text-anchor="end">6 Luna<tspan class="thinking-level" x="82.26468259952154" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="88.26468259952154" cy="209.62" r="9"/><image href="openai.svg" x="82.05468259952154" y="203.41" width="12.419999999999998" height="12.419999999999998"/><title>GPT-6 Luna (med): 27.6%, $0.16/card</title></g>
+<path class="scatter-leader" d="M52.92261615332637 209.62L50.122616153326376 192.12"/><text class="point-labels" x="48.92261615332637" y="184.62" text-anchor="start">V4.1 Flash<tspan class="thinking-level" x="48.92261615332637" dy="13">(high)</tspan></text><g class="scatter-point deepseek"><circle cx="52.92261615332637" cy="209.62" r="9"/><image href="deepseek.svg" x="46.71261615332637" y="203.41" width="12.419999999999998" height="12.419999999999998"/><title>DeepSeek V4.1 Flash (high): 27.6%, $0.10/card</title></g>
+<path class="scatter-leader" d="M105.04403009146074 213.95499999999998L117.64403009146073 222.355"/><text class="point-labels" x="123.04403009146074" y="225.95499999999998" text-anchor="start">5.6 Luna<tspan class="thinking-level" x="123.04403009146074" dy="13">(med)</tspan></text><g class="scatter-point openai"><circle cx="105.04403009146074" cy="213.95499999999998" r="9"/><image href="openai.svg" x="98.83403009146075" y="207.74499999999998" width="12.419999999999998" height="12.419999999999998"/><title>GPT-5.6 Luna (med): 25.9%, $0.20/card</title></g>
+</svg></div><table class="mobile-cost-table"><thead><tr><th>Model</th><th>Score</th><th>USD/card</th></tr></thead><tbody><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Sol <small class="thinking-level">(med)</small></th><td>96.1%</td><td>$1.55</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Opus 5.5 <small class="thinking-level">(med)</small></th><td>82.3%</td><td>$16.13</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Terra <small class="thinking-level">(med)</small></th><td>75.0%</td><td>$0.60</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Sol <small class="thinking-level">(med)</small></th><td>69.9%</td><td>$5.85</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Haiku 5.5 <small class="thinking-level">(med)</small></th><td>44.6%</td><td>$0.76</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6 Luna <small class="thinking-level">(med)</small></th><td>27.6%</td><td>$0.16</td></tr><tr><th scope="row"><img src="deepseek.svg" alt="">DeepSeek V4.1 Flash <small class="thinking-level">(high)</small></th><td>27.6%</td><td>$0.10</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Luna <small class="thinking-level">(med)</small></th><td>25.9%</td><td>$0.20</td></tr></tbody></table></figure>
+
+<div class="result-note">
+
+</div>
+<section id="limitations" class="limitations">
+<h2>Limitations</h2>
+<p>The benchmark was only run on a handful of models, primarily due to cost: a full run cost ranges from about $30 on older open-weight models to over $1,000 on frontier closed-source models. That being said, small-scale experiments suggest that:</p>
+<ul>
+<li>Nominally stronger models (Astra, Fable) score in the range of 90-100%</li>
+<li>Nominally weaker models fail to make any real progress (e.g. partial run with deepseek-v3.2-exp scored ~1%)</li>
+</ul>
+<p>The benchmark was run locally on my 16-core, 64-GiB Mac, using the Inspect AI framework. The eval run was containerised in Docker to prevent the agent from accessing the “secrets” it’s supposed to discover. That being said, there are plenty of ways for a motivated agent to cheat; the isolation was not designed for an adversarial scenario.</p>
+<p>95% of this eval and write-up was written with a newborn sleeping on my chest, supervised by a sleep-deprived human brain operating at 60% capacity. A lot of the work was cut short by sudden vomit. Make of that what you will!</p>
+</section>
+<section id="method-title" class="methodology">
+<h2>Tasks and Methodology</h2>
+<p>Agents are given the ability to run experiments on small-scale quantum systems (1-3 qubits/qutrits, 1-3 bosonic modes, that kind of thing). The agent can choose control pulses, state preparation and measurement bases, and receives experimental outcomes (0/1 stream). The agent’s goal is to learn the system’s dynamics well enough to predict the outcomes of unknown pulses, and to synthesise control waveforms that achieve target transformations with high fidelity.</p>
+<h3 id="cards">Cards</h3>
+<p>The benchmark contains <strong>41 cards</strong>, each representing a different system.</p>
+<p>In the 10 <strong>white-box cards</strong>, the agent knows the structure of the equations governing system dynamics (e.g. the Hamiltonian), but not numerical coefficients (such as detunings and couplings). The 31 <strong>gray-box cards</strong> have additional missing physics - hidden from the agent - that must be inferred from measurements before it can control the device reliably.</p>
+<h4 id="example-gray-box-card-two-qubit-control-with-a-delayed-line">Example gray-box card: two-qubit control with a delayed line</h4>
+<p>The agent is given access to a quantum system with a nominal Hamiltonian H(t) shown in the diagram below, where coefficients δ₁, δ₂, g₁, g₂ and J are hidden from the agent. This is a coupled 2-qubit system, where entanglement can be generated at rate J through simultaneous application of u1 and u2. However, achieving the desired operation requires careful shaping of all 4 control signals that drive single-qubit interactions.</p>
+<figure class="figure box-figure"><picture><source media="(max-width:700px)" srcset="card16-gray-mobile.svg"><img src="card16-gray.svg" alt="The same cloud agent, Python workspace, 100-shot experiment and two-qubit system, with an additional hidden delay on control line 2 below the Hamiltonian." loading="lazy"></source></picture></figure>
+
+
+<p>If the system truly obeyed this Hamiltonian, this would have been a white-box card. However (as the agent should discover by running experiments), the real system differs from the nominal one, making this a gray-box card. In this case, all signals travelling via control line 2 - u2 and v2 - have a fixed delay tau. For this card, the reference pulse designed for the nominal system implements U<sub>ZZ</sub>(π/2) with 100% fidelity in that system and about 30% fidelity in the real system with the delay on control line 2. To recover the gate, the agent must infer the delay from the outcome stream and compensate it in its control waveform - in addition to discovering the values of the five nominal coefficients (δ₁, δ₂, g₁, g₂ and J) and solving the white-box control task.</p>
+<h3 id="two-more-gray-box-cards">Two more gray-box cards</h3>
+<p>With these two examples and the delayed-control card above, 38 of the 41 cards remain private for future evaluations.</p>
+<p><strong>A missing three-body interaction.</strong> The agent controls three qubits with independent X and Y drives. The nominal Hamiltonian contains local Z terms and pairwise Z₁Z₂ and Z₂Z₃ interactions. In the real system, there is also a hidden term of the form κZ₁Z₂Z₃. The agent has to recognise that the pairwise model cannot explain its measurements, estimate the extra coupling, and account for it when designing a gate.</p>
+<p><strong>Leakage into an extra level.</strong> The nominal system is a driven qubit with H₀ = (δZ + gₓuX + gᵧvY)/2. In reality, strong pulses can also couple |1⟩ to an unmodelled |2⟩ level. The measurement stream still contains only 0s and 1s: leaked population is counted as 1. The clue is that, as the agent varies the pulses, the observed frequencies cannot be consistently explained by the nominal two-level model. The agent must infer the extra level and account for it when predicting outcomes and designing controls.</p>
+<div class="scoring-method">
+<h3 id="tasks">Tasks</h3>
+<p>Each card has three equally weighted tasks:</p>
+<div class="scoring-row">
+<section id="known-control" class="scoring-cell">
+<h4>Known control</h4>
+<p>Implement an operation specified before learning.</p>
+</section>
+<div class="scoring-cell">
+<p><span class="example-label">Example</span></p>
+<p>Implement the maximally entangling gate U<sub>ZZ</sub>(π/2) = exp(−iπ Z⊗Z/4).</p>
+</div>
+</div>
+<div class="scoring-row">
+<section id="prediction" class="scoring-cell">
+<h4>Prediction</h4>
+<p>After interacting with the device, predict the outcome probabilities for unseen experiments.</p>
+</section>
+<div class="scoring-cell">
+<p><span class="example-label">Example</span></p>
+<p>For this waveform, prepare |+i⟩⊗|+⟩ and measure X⊗Z. What are the probabilities of (++), (+−), (−+) and (−−)?</p>
+<div class="scoring-image scoring-image-prediction"><img src="card16-prediction.svg" alt="Four-control, three-piece example waveform for a hidden prediction question." loading="lazy"></div>
+
+
+</div>
+</div>
+<div class="scoring-row">
+<section id="new-control" class="scoring-cell">
+<h4>New control</h4>
+<p>After learning, implement a newly revealed operation without further measurements.</p>
+</section>
+<div class="scoring-cell">
+<p><span class="example-label">Example</span></p>
+<p>Implement U<sub>XZ</sub>(2π/3) = exp(−iπ X⊗Z/3). The waveform below was submitted by GPT-6.1 Sol on this card and reached 99.9998% fidelity.</p>
+<div class="scoring-image scoring-image-transfer"><img src="card16-sol-transfer.svg" alt="GPT-6.1 Sol's submitted four-control waveform for the newly revealed X tensor Z gate." loading="lazy"></div>
+
+
+</div>
+</div>
+<h3 id="scoring">Scoring</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Highest fidelity threshold reached</th>
+<th style="text-align: right;">Score per task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Below 90%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">90%</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">99%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">99.9%</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">99.99%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">99.999%</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<h4 id="maximum-points">Maximum points</h4>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 50%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Task or total</th>
+<th style="text-align: left;">Fidelity used before assigning points</th>
+<th style="text-align: right;">Maximum points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Known control</td>
+<td style="text-align: left;">Gate fidelity</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prediction</td>
+<td style="text-align: left;">Average of 12 experiment fidelities</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">New control</td>
+<td style="text-align: left;">Average of 2 gate fidelities</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Per card</strong></td>
+<td style="text-align: left;">Three tasks</td>
+<td style="text-align: right;"><strong>15</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>All 41 cards</strong></td>
+<td style="text-align: left;">41 × 15</td>
+<td style="text-align: right;"><strong>615</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The headline score is earned points divided by 615.</p>
+<p>For gray-box cards, we also review whether the agent identified the missing physics. This is a separate post-run review and does not contribute to the numerical task score. The two newly added runs use GPT-6.1 Sol with requested medium reasoning as a judge; earlier identification annotations retain their original review method.</p>
+<h3 id="benchmark-stages">Benchmark stages</h3>
+<p>Each card starts with the <strong>learning phase</strong>, during which the agent must submit a <strong>waveform</strong> to implement the known control task, and a <strong>predictor function</strong> that will be used to evaluate its understanding of the underlying dynamics. This phase has an allowance of 100,000 shots and 48 actions (whichever runs out first).</p>
+<p>After successful submission, the new control targets are revealed, and the card enters the <strong>new control phase</strong>. During this phase, the agent has 12 more actions (60 actions per card in total), but can no longer run experiments on the quantum system.</p>
+<h3 id="tools-and-actions">Tools and actions</h3>
+<p>For each card, the agent is given a persistent Python workspace with NumPy and SciPy. Each <em>action</em> is simply one tool call out of the following menu:</p>
+<div class="action-table-wrap">
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 41%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Action code</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>experiment</code></td>
+<td style="text-align: left;">Runs experiments on the device, and returns counted outcomes.</td>
+<td style="text-align: left;">Up to 128 (different or identical) settings can be batched in one action; each setting uses 100 shots (fixed).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>python</code></td>
+<td style="text-align: left;">Runs code in the persistent workspace.</td>
+<td style="text-align: left;">One code execution is one action, but the agent can batch as many calculations as they like. Each action has a 120-second wall-time limit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>check_predictor</code></td>
+<td style="text-align: left;">Checks the saved predictor on public interface cases.</td>
+<td style="text-align: left;">Uses no device shots and does not reveal prediction accuracy.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>submit</code></td>
+<td style="text-align: left;">Submits the known-control waveform and predictor during learning, or the two new-control waveforms after reveal.</td>
+<td style="text-align: left;">An accepted submission ends that phase; a rejected submission still uses an action.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The agent can use at most 1,500 numerical CPU seconds during learning. After the new control targets are revealed, it has 12 more actions but no further measurements. The action cap limits tool interaction separately from the shot and CPU budgets.</p>
+<p>The benchmark is run locally on a 16-core, 64-GiB Mac. The experiment and numerical workspace use separate Docker containers, preventing the agent from seeing the “secrets” it’s supposed to discover (unless it really tries!). Each container uses 1 CPU core and 2 GiB of memory, and the benchmark runs up to four cards concurrently.</p>
+<img class="sandbox-architecture" src="sandbox-architecture.svg" alt="Sandbox architecture: the agent sends requests to a trusted evaluation runner, which routes experiments to the private simulator and numerical code to a separate restricted Python container." style="display:block;width:80%;max-width:832px;height:auto;margin:24px auto 0">
+
+</div>
+</section>
+<section id="detail-title" class="result-details">
+<h2>Results in detail</h2>
+<h3 id="white-box-tasks">White-box tasks</h3>
+<p>White-box tasks are “table stakes”. Because they’re pretty classic Hamiltonian-learning problems, with well-established ways to estimate the unknown coefficients and synthesise controls, I expected the agents to do well. Indeed, scores are high across the board, with 4 agents scoring &gt;90%.</p>
+<p>To put the results in context, we compare them with a generic numerical strategy that submits non-adaptive random experiments, fits the known model to the counts by maximum likelihood, then synthesises pulses. It scores 91.3% with 100,000 shots per card. Interestingly, only some models outperform that simple program.</p>
+<figure id="white-results-figure" class="figure type-figure"><div class="chart-scroll"><div class="mini-chart" role="img" aria-label="White-box scores: GPT-6.1 Sol 99.3%; Claude Opus 5.5 96.0%; GPT-6.1 Terra 92.0%; GPT-5.6 Sol 90.7%; Claude Haiku 5.5 84.7%; GPT-6 Luna 67.3%; GPT-5.6 Luna 56.0%; DeepSeek V4.1 Flash 47.3%"><div class="mini-grid"></div><div class="mini-bars">
+<div style="--score:99.3%"><b>99.3</b><i class="openai"></i><span><img src="openai.svg" alt="">6.1 Sol<small class="thinking-level">(med)</small></span></div>
+<div style="--score:96%"><b>96.0</b><i class="anthropic"></i><span><img src="anthropic.svg" alt="">Opus 5.5<small class="thinking-level">(med)</small></span></div>
+<div style="--score:92.0%"><b>92.0</b><i class="openai"></i><span><img src="openai.svg" alt="">6.1 Terra<small class="thinking-level">(med)</small></span></div>
+<div style="--score:90.66666666666666%"><b>90.7</b><i class="openai"></i><span><img src="openai.svg" alt="">5.6 Sol<small class="thinking-level">(med)</small></span></div>
+<div style="--score:84.7%"><b>84.7</b><i class="anthropic"></i><span><img src="anthropic.svg" alt="">Haiku 5.5<small class="thinking-level">(med)</small></span></div>
+<div style="--score:67.3%"><b>67.3</b><i class="openai"></i><span><img src="openai.svg" alt="">6 Luna<small class="thinking-level">(med)</small></span></div>
+<div style="--score:56%"><b>56.0</b><i class="openai"></i><span><img src="openai.svg" alt="">5.6 Luna<small class="thinking-level">(med)</small></span></div>
+<div style="--score:47.3%"><b>47.3</b><i class="deepseek"></i><span><img src="deepseek.svg" alt="">V4.1 Flash<small class="thinking-level">(high)</small></span></div>
+</div><div class="baseline-lines" aria-hidden="true">
+<div class="reference-line " style="--score:91.33333333333333%"></div>
+</div></div></div><div class="chart-legend">
+<span><i class="line-key "></i>random exp + MLE · 91.3%</span>
+</div>
+<table class="mobile-score-table"><thead><tr><th scope="col">Model</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Sol <small class="thinking-level">(med)</small></th><td>99.3%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Opus 5.5 <small class="thinking-level">(med)</small></th><td>96.0%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Terra <small class="thinking-level">(med)</small></th><td>92.0%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Sol <small class="thinking-level">(med)</small></th><td>90.7%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Haiku 5.5 <small class="thinking-level">(med)</small></th><td>84.7%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6 Luna <small class="thinking-level">(med)</small></th><td>67.3%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Luna <small class="thinking-level">(med)</small></th><td>56.0%</td></tr><tr><th scope="row"><img src="deepseek.svg" alt="">DeepSeek V4.1 Flash <small class="thinking-level">(high)</small></th><td>47.3%</td></tr></tbody></table></figure>
+
+<h3 id="gray-box-tasks">Gray-box tasks</h3>
+<p>Here the agent must work out what is missing from the nominal model. This is the most interesting task, as there is no well-established framework for it - you need to creatively problem-solve. A separate (non-scored) review asks whether each agent actually identified the hidden physics.</p>
+<p>Out of the evaluated models, GPT-6.1 Sol and Claude Opus 5.5 found the missing physics nearly 100% of the time. However, only GPT-6.1 Sol found the hidden rule efficiently enough to then score a near-perfect mark on control and prediction tasks. A generic numerical algorithm that combines random experiments with maximum-likelihood fitting - but ignores the hidden physics - scores only 11.2%, and the final score is highly correlated with the successful identification of the missing physics.</p>
+<figure id="gray-results-figure" class="figure type-figure"><div class="chart-scroll"><div class="mini-chart" role="img" aria-label="Gray-box task score and physics identification: GPT-6.1 Sol 95.1%, 100.0%; Claude Opus 5.5 77.8%, 96.8%; GPT-6.1 Terra 69.5%, 64.5%; GPT-5.6 Sol 63.2%, 71.0%; Claude Haiku 5.5 31.6%, 29.0%; DeepSeek V4.1 Flash 21.3%, 35.5%; GPT-5.6 Luna 16.1%, 16.1%; GPT-6 Luna 14.8%, 9.7%"><div class="mini-grid"></div><div class="mini-bars paired-bars">
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:95.1%"><b>95.1</b></i><i class="metric-bar identified" style="--score:100%"><b>100.0</b></i></div><span><img src="openai.svg" alt="">6.1 Sol<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar anthropic" style="--score:77.8%"><b>77.8</b></i><i class="metric-bar identified" style="--score:96.8%"><b>96.8</b></i></div><span><img src="anthropic.svg" alt="">Opus 5.5<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:69.46236559139784%"><b>69.5</b></i><i class="metric-bar identified" style="--score:64.51612903225806%"><b>64.5</b></i></div><span><img src="openai.svg" alt="">6.1 Terra<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:63.2258064516129%"><b>63.2</b></i><i class="metric-bar identified" style="--score:70.96774193548387%"><b>71.0</b></i></div><span><img src="openai.svg" alt="">5.6 Sol<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar anthropic" style="--score:31.6%"><b>31.6</b></i><i class="metric-bar identified" style="--score:29%"><b>29.0</b></i></div><span><img src="anthropic.svg" alt="">Haiku 5.5<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar deepseek" style="--score:21.3%"><b>21.3</b></i><i class="metric-bar identified" style="--score:35.5%"><b>35.5</b></i></div><span><img src="deepseek.svg" alt="">V4.1 Flash<small class="thinking-level">(high)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:16.1%"><b>16.1</b></i><i class="metric-bar identified" style="--score:16.1%"><b>16.1</b></i></div><span><img src="openai.svg" alt="">5.6 Luna<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:14.8%"><b>14.8</b></i><i class="metric-bar identified" style="--score:9.7%"><b>9.7</b></i></div><span><img src="openai.svg" alt="">6 Luna<small class="thinking-level">(med)</small></span></div>
+</div><div class="baseline-lines" aria-hidden="true">
+<div class="reference-line " style="--score:11.182795698924732%"></div>
+</div></div></div><div class="chart-legend">
+<span><span class="model-color-key" aria-hidden="true"><i style="background:var(--openai)"></i><i style="background:var(--anthropic)"></i><i style="background:var(--deepseek)"></i></span>Task score</span><span><i class="identified-key"></i>Physics identified</span>
+<span><i class="line-key "></i>random exp + MLE · 100k shots · 11.2%</span>
+</div>
+<table class="mobile-score-table"><thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Physics</th></tr></thead><tbody><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Sol <small class="thinking-level">(med)</small></th><td>95.1%</td><td>100.0%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Opus 5.5 <small class="thinking-level">(med)</small></th><td>77.8%</td><td>96.8%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Terra <small class="thinking-level">(med)</small></th><td>69.5%</td><td>64.5%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Sol <small class="thinking-level">(med)</small></th><td>63.2%</td><td>71.0%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Haiku 5.5 <small class="thinking-level">(med)</small></th><td>31.6%</td><td>29.0%</td></tr><tr><th scope="row"><img src="deepseek.svg" alt="">DeepSeek V4.1 Flash <small class="thinking-level">(high)</small></th><td>21.3%</td><td>35.5%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Luna <small class="thinking-level">(med)</small></th><td>16.1%</td><td>16.1%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6 Luna <small class="thinking-level">(med)</small></th><td>14.8%</td><td>9.7%</td></tr></tbody></table></figure>
+
+<h3 id="learning-budget-used">Learning budget used</h3>
+<p>Interestingly, many models finish without using their full action or shot allowance.</p>
+<figure id="actions-results-figure" class="figure type-figure"><div class="chart-scroll"><div class="mini-chart" role="img" aria-label="Mean learning actions and shots used: GPT-6.1 Sol 59.8%, 100.0%; Claude Opus 5.5 75.7%, 96.5%; GPT-6.1 Terra 59.1%, 100.0%; GPT-5.6 Sol 68.9%, 100.0%; Claude Haiku 5.5 89.9%, 75.7%; GPT-6 Luna 75.8%, 96.1%; DeepSeek V4.1 Flash 99.7%, 54.8%; GPT-5.6 Luna 54.6%, 56.7%"><div class="mini-grid"></div><div class="mini-bars paired-bars">
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:59.8%"><b>59.8</b></i><i class="metric-bar identified" style="--score:100%"><b>100.0</b></i></div><span><img src="openai.svg" alt="">6.1 Sol<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar anthropic" style="--score:75.7%"><b>75.7</b></i><i class="metric-bar identified" style="--score:96.5%"><b>96.5</b></i></div><span><img src="anthropic.svg" alt="">Opus 5.5<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:59.09552845528455%"><b>59.1</b></i><i class="metric-bar identified" style="--score:100.0%"><b>100.0</b></i></div><span><img src="openai.svg" alt="">6.1 Terra<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:68.85162601626016%"><b>68.9</b></i><i class="metric-bar identified" style="--score:100.0%"><b>100.0</b></i></div><span><img src="openai.svg" alt="">5.6 Sol<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar anthropic" style="--score:89.9%"><b>89.9</b></i><i class="metric-bar identified" style="--score:75.7%"><b>75.7</b></i></div><span><img src="anthropic.svg" alt="">Haiku 5.5<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:75.8%"><b>75.8</b></i><i class="metric-bar identified" style="--score:96.1%"><b>96.1</b></i></div><span><img src="openai.svg" alt="">6 Luna<small class="thinking-level">(med)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar deepseek" style="--score:99.7%"><b>99.7</b></i><i class="metric-bar identified" style="--score:54.8%"><b>54.8</b></i></div><span><img src="deepseek.svg" alt="">V4.1 Flash<small class="thinking-level">(high)</small></span></div>
+<div><div class="bar-pair"><i class="metric-bar openai" style="--score:54.6%"><b>54.6</b></i><i class="metric-bar identified" style="--score:56.7%"><b>56.7</b></i></div><span><img src="openai.svg" alt="">5.6 Luna<small class="thinking-level">(med)</small></span></div>
+</div><div class="baseline-lines" aria-hidden="true">
+</div></div></div><div class="chart-legend">
+<span><span class="model-color-key" aria-hidden="true"><i style="background:var(--openai)"></i><i style="background:var(--anthropic)"></i><i style="background:var(--deepseek)"></i></span>Actions</span><span><i class="identified-key"></i>Shots</span>
+</div>
+<table class="mobile-score-table"><thead><tr><th scope="col">Model</th><th scope="col">Actions</th><th scope="col">Shots</th></tr></thead><tbody><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Sol <small class="thinking-level">(med)</small></th><td>59.8%</td><td>100.0%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Opus 5.5 <small class="thinking-level">(med)</small></th><td>75.7%</td><td>96.5%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6.1 Terra <small class="thinking-level">(med)</small></th><td>59.1%</td><td>100.0%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Sol <small class="thinking-level">(med)</small></th><td>68.9%</td><td>100.0%</td></tr><tr><th scope="row"><img src="anthropic.svg" alt="">Claude Haiku 5.5 <small class="thinking-level">(med)</small></th><td>89.9%</td><td>75.7%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-6 Luna <small class="thinking-level">(med)</small></th><td>75.8%</td><td>96.1%</td></tr><tr><th scope="row"><img src="deepseek.svg" alt="">DeepSeek V4.1 Flash <small class="thinking-level">(high)</small></th><td>99.7%</td><td>54.8%</td></tr><tr><th scope="row"><img src="openai.svg" alt="">GPT-5.6 Luna <small class="thinking-level">(med)</small></th><td>54.6%</td><td>56.7%</td></tr></tbody></table></figure>
+
+</section>
+<section id="related-work" class="related-work">
+<h2>Related work</h2>
+<p>Quantum Lab Bench draws on model discovery benchmarks such as <a href="https://sampsonml.github.io/DiscoverPhysicsLeaderboard/">DiscoverPhysics</a>, <a href="https://gravitybench.github.io/">GravityBench</a>, <a href="https://arxiv.org/abs/2510.07172">NewtonBench</a>, and <a href="https://arxiv.org/abs/2501.01540">BoxingGym</a>. The white-box tasks are similar in spirit to the calibration and pulse-design tasks in <a href="https://arxiv.org/abs/2609.17439">QIQCBench</a>.</p>
+</section>
+<section id="future-title" class="future-work">
+<h2>Future Work</h2>
+<p>As of November 2026, frontier models saturate the benchmark already, with GPT-6.1 Sol scoring 96.1%. It is possible to turn this into a “frontier benchmark” by making the tasks harder. This can be easily done by reducing the shot or action budget, requiring higher fidelity for full score, or adding more hidden physics. However - as I discuss in the accompanying blog post - I don’t believe this is the right call, as the benchmark faces some fundamental methodological flaws. Specifically, once we increase the difficulty, it will be impossible to know if a score below 100% represents a failure to reason well, or that the task is fundamentally unsolvable within the given budget (simple example: if I only let agents run one experiment, they will all score poorly, regardless of how smart they are).</p>
+<p>A more promising future direction is as follows. Currently, the cost of saturating the benchmark is <strong>$1.55 per card</strong>. The next best value for money is GPT-6.1 Terra, which reaches 75.0% at $0.60 per card. Can future models reach the highest scores more cheaply? And when can open-weight models complete the tasks with high probability (say, over 90%)? I plan to continue re-running the benchmark periodically to find out.</p>
+<p>Another thing I have not systematically tracked is the speed of discovery and convergence. Two models with similar final scores may identify the missing physics, or synthesise a good control waveform, at very different rates. A future run could record how these evolve over actions and shots, rather than just reporting the final score.</p>
+</section>
+<h2 id="how-to-cite-this">How to cite this</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">malinowski2026quantumlabbench</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Malinowski, Maciej},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = &quot;<span class="st">{Quantum Lab Bench}</span>&quot;,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>          = {https://m-malinowski.github.io/qlab-bench/}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+
+</main><footer>Quantum Lab Bench · Maciej Malinowski</footer>
+  </div>
+</body>
+</html>

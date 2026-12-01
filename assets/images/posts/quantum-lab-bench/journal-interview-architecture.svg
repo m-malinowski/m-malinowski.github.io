@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 850" role="img" aria-labelledby="title desc">
+<title id="title">Actions, journals and development exit interviews</title><desc id="desc">During the scored run, the agent receives tool results and writes hypothesis, evidence and purpose with each action. Journals, code and results are saved; submitted answers are graded. In development only, a fresh-context interview of the same model reviews the saved record, then sees the hidden answer. Claims are checked against logs, code and independent calculations, with a challenge and revision round. Original scores stay fixed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#738b9a"/></marker></defs>
+<rect width="1080" height="850" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#34434d">
+<rect x="25" y="25" width="1030" height="475" rx="8" fill="#fbfcfd" stroke="#bdcdd7" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="48" y="59" text-anchor="start" font-size="21" fill="#677984" font-weight="600">During the scored run</text>
+<rect x="60" y="100" width="260" height="125" rx="8" fill="#f0f7fb" stroke="#8eb2c8" stroke-width="1.8"/>
+<text x="190.0" y="133" text-anchor="middle" font-size="22" fill="#168bd2" font-weight="600">Agent</text>
+<text x="190.0" y="165" text-anchor="middle" font-size="19" fill="#34434d">Chooses the next action</text>
+<text x="190.0" y="192" text-anchor="middle" font-size="19" fill="#34434d">Writes a journal entry</text>
+<rect x="430" y="100" width="260" height="125" rx="8" fill="#f5f9fb" stroke="#b4cbd8" stroke-width="1.8"/>
+<text x="560.0" y="133" text-anchor="middle" font-size="22" fill="#34434d" font-weight="600">Tools</text>
+<text x="560.0" y="165" text-anchor="middle" font-size="19" fill="#34434d">Experiment / Python</text>
+<text x="560.0" y="192" text-anchor="middle" font-size="19" fill="#34434d">Return counts or output</text>
+<path d="M320 140H420" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375" y="127" text-anchor="middle" font-size="17" fill="#34434d">Action</text>
+<path d="M430 195H330" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375" y="218" text-anchor="middle" font-size="17" fill="#34434d">Result</text>
+<rect x="60" y="325" width="260" height="135" rx="8" fill="#f3f8f4" stroke="#a8c5b1" stroke-width="1.8"/>
+<text x="190.0" y="358" text-anchor="middle" font-size="22" fill="#348056" font-weight="600">Journal</text>
+<text x="190.0" y="390" text-anchor="middle" font-size="19" fill="#34434d">Hypothesis</text>
+<text x="190.0" y="417" text-anchor="middle" font-size="19" fill="#34434d">Evidence</text>
+<text x="190.0" y="444" text-anchor="middle" font-size="19" fill="#34434d">Purpose</text>
+<path d="M190 225V315" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="205" y="275" text-anchor="start" font-size="17" fill="#34434d">Every action</text>
+<rect x="430" y="325" width="260" height="135" rx="8" fill="#f5f9fb" stroke="#b4cbd8" stroke-width="1.8"/>
+<text x="560.0" y="358" text-anchor="middle" font-size="22" fill="#34434d" font-weight="600">Saved run record</text>
+<text x="560.0" y="390" text-anchor="middle" font-size="19" fill="#34434d">Journal + actions</text>
+<text x="560.0" y="417" text-anchor="middle" font-size="19" fill="#34434d">Code + tool outputs</text>
+<text x="560.0" y="444" text-anchor="middle" font-size="19" fill="#34434d">Submitted answers</text>
+<path d="M560 225V315" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="575" y="275" text-anchor="start" font-size="17" fill="#34434d">Recorded</text>
+<path d="M320 395H420" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375" y="382" text-anchor="middle" font-size="17" fill="#34434d">Saved</text>
+<rect x="780" y="325" width="230" height="135" rx="8" fill="#fff5ee" stroke="#e6bda5" stroke-width="1.8"/>
+<text x="895.0" y="358" text-anchor="middle" font-size="22" fill="#b9653f" font-weight="600">Numerical score</text>
+<text x="895.0" y="390" text-anchor="middle" font-size="19" fill="#34434d">Grade submissions</text>
+<text x="895.0" y="417" text-anchor="middle" font-size="19" fill="#34434d">Freeze the result</text>
+<path d="M690 395H770" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="25" y="545" width="1030" height="285" rx="8" fill="#fffdfb" stroke="#decbbf" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="48" y="577" text-anchor="start" font-size="21" fill="#a76642" font-weight="600">Development only: exit interview</text>
+<rect x="60" y="620" width="260" height="125" rx="8" fill="#fff5ee" stroke="#e6bda5" stroke-width="1.8"/>
+<text x="190.0" y="653" text-anchor="middle" font-size="22" fill="#b9653f" font-weight="600">Revealed answer</text>
+<text x="190.0" y="685" text-anchor="middle" font-size="19" fill="#34434d">Hidden physics + score</text>
+<text x="190.0" y="712" text-anchor="middle" font-size="19" fill="#34434d">Reference solution</text>
+<rect x="430" y="605" width="260" height="145" rx="8" fill="#f0f7fb" stroke="#8eb2c8" stroke-width="1.8"/>
+<text x="560.0" y="638" text-anchor="middle" font-size="22" fill="#168bd2" font-weight="600">Exit interview</text>
+<text x="560.0" y="670" text-anchor="middle" font-size="19" fill="#34434d">Same model · fresh context</text>
+<text x="560.0" y="697" text-anchor="middle" font-size="19" fill="#34434d">Review the saved run</text>
+<text x="560.0" y="724" text-anchor="middle" font-size="19" fill="#34434d">Then reveal and explain</text>
+<path d="M560 460V595" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="580" y="527" text-anchor="start" font-size="17" fill="#34434d">Saved transcript</text>
+<path d="M320 680H420" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375" y="665" text-anchor="middle" font-size="17" fill="#34434d">Reveal</text>
+<rect x="780" y="605" width="230" height="145" rx="8" fill="#f3f8f4" stroke="#a8c5b1" stroke-width="1.8"/>
+<text x="895.0" y="638" text-anchor="middle" font-size="22" fill="#348056" font-weight="600">Check the claims</text>
+<text x="895.0" y="670" text-anchor="middle" font-size="19" fill="#34434d">Compare logs + code</text>
+<text x="895.0" y="697" text-anchor="middle" font-size="19" fill="#34434d">Reproduce bugs</text>
+<text x="895.0" y="724" text-anchor="middle" font-size="19" fill="#34434d">Test proposed probes</text>
+<path d="M690 680H770" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M895 750V795H560V760" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="740" y="785" text-anchor="middle" font-size="17" fill="#34434d">Challenge and revise</text>
+</g></svg>

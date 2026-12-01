@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 650" role="img" aria-labelledby="title desc">
+<title id="title">Sandboxing the numerical workspace</title><desc id="desc">The agent sends actions to a trusted evaluation runner. The runner routes experiment settings to a private simulator and returns counts, or executes Python in a separate restricted container and returns output. The notebook has no simulator source, hidden parameters or network access.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#738b9a"/></marker></defs>
+<rect width="1040" height="650" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#34434d">
+<rect x="300" y="85" width="710" height="270" rx="8" fill="#fbfcfd" stroke="#b9cbd5" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="325" y="116" text-anchor="start" font-size="19" fill="#677984" font-weight="600">Trusted evaluator container</text>
+<rect x="25" y="168" width="200" height="155" rx="8" fill="#f0f7fb" stroke="#8eb2c8" stroke-width="1.8"/>
+<text x="125.0" y="201" text-anchor="middle" font-size="22" fill="#168bd2" font-weight="600">Agent</text>
+<text x="125.0" y="233" text-anchor="middle" font-size="19" fill="#34434d">Public card</text>
+<text x="125.0" y="260" text-anchor="middle" font-size="19" fill="#34434d">Tool results</text>
+<rect x="330" y="150" width="290" height="175" rx="8" fill="#f5f9fb" stroke="#b4cbd8" stroke-width="1.8"/>
+<text x="475.0" y="183" text-anchor="middle" font-size="22" fill="#34434d" font-weight="600">Evaluation runner</text>
+<text x="475.0" y="215" text-anchor="middle" font-size="19" fill="#34434d">Validates requests</text>
+<text x="475.0" y="242" text-anchor="middle" font-size="19" fill="#34434d">Counts actions + shots</text>
+<text x="475.0" y="269" text-anchor="middle" font-size="19" fill="#34434d">Routes tools</text>
+<rect x="730" y="150" width="250" height="175" rx="8" fill="#fff5ee" stroke="#e6bda5" stroke-width="1.8"/>
+<text x="855.0" y="183" text-anchor="middle" font-size="22" fill="#b9653f" font-weight="600">Simulator + grader</text>
+<text x="855.0" y="215" text-anchor="middle" font-size="19" fill="#34434d">Hidden physics</text>
+<text x="855.0" y="242" text-anchor="middle" font-size="19" fill="#34434d">True parameters</text>
+<text x="855.0" y="269" text-anchor="middle" font-size="19" fill="#34434d">Reference waveforms</text>
+<path d="M225 215H320" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="273" y="201" text-anchor="middle" font-size="17" fill="#34434d">Actions</text>
+<path d="M330 280H235" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="275" y="307" text-anchor="middle" font-size="17" fill="#34434d">Results</text>
+<path d="M620 215H720" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="675" y="201" text-anchor="middle" font-size="17" fill="#34434d">Settings</text>
+<path d="M730 280H630" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="675" y="307" text-anchor="middle" font-size="17" fill="#34434d">Counts</text>
+<rect x="300" y="425" width="350" height="190" rx="8" fill="#f6faf7" stroke="#a8c5b1" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="475" y="454" text-anchor="middle" font-size="19" fill="#348056" font-weight="600">Separate notebook container</text>
+<rect x="325" y="474" width="300" height="119" rx="8" fill="white" stroke="#a8c5b1" stroke-width="1.8"/>
+<text x="475.0" y="507" text-anchor="middle" font-size="22" fill="#348056" font-weight="600">Python workspace</text>
+<text x="475.0" y="539" text-anchor="middle" font-size="19" fill="#34434d">NumPy + SciPy</text>
+<text x="475.0" y="566" text-anchor="middle" font-size="19" fill="#34434d">Private files · no network</text>
+<path d="M420 325V415" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="397" y="395" text-anchor="end" font-size="17" fill="#34434d">Code</text>
+<path d="M530 425V335" fill="none" stroke="#738b9a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="550" y="395" text-anchor="start" font-size="17" fill="#34434d">Output</text>
+<text x="830" y="444" text-anchor="middle" font-size="20" fill="#34434d" font-weight="600">Notebook limits</text>
+<text x="830" y="480" text-anchor="middle" font-size="18" fill="#677984">1 CPU · 2 GiB RAM</text>
+<text x="830" y="510" text-anchor="middle" font-size="18" fill="#677984">120 seconds per call</text>
+<text x="830" y="540" text-anchor="middle" font-size="18" fill="#677984">Read-only system files</text>
+<text x="830" y="570" text-anchor="middle" font-size="18" fill="#677984">Saved work survives restarts</text>
+</g></svg>
