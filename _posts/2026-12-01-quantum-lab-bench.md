@@ -401,7 +401,7 @@ The numerical scores gave me a way to objectively evaluate the agents' understan
 While the journals help interpret results, I found them impractically long and impenetrable. For example, here is the journal from GPT-6 Luna on the delayed-control-line task. You can download it below - see if you can parse it:
 
 
-[Download the complete journal from the delayed-signal card](/assets/images/posts/quantum-lab-bench/gpt-6-luna-card16-full-journal.md).
+[Download the complete journal from the delayed-signal card](/assets/images/posts/quantum-lab-bench/gpt-6-luna-card16-full-journal.txt).
 
 
 Thus, in practice, I relied almost exclusively on LLMs to do the qualitative review of these logs, and I cannot be fully confident in how correct those interpretations are.
