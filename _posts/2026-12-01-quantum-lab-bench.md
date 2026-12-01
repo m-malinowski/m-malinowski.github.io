@@ -2,6 +2,7 @@
 layout: post
 title: "Making my own AI eval - how hard can that be?!"
 comments: false
+image: /qlab-bench/social-preview.png
 ---
 
 [Quantum Lab Bench](/qlab-bench/) evaluates AI agents on their ability to solve challenging system identification and control tasks typical in a quantum computing lab.
