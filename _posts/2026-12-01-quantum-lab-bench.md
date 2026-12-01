@@ -4,6 +4,12 @@ title: "Making my own AI eval - how hard can that be?!"
 comments: false
 ---
 
+[Quantum Lab Bench](/qlab-bench/) evaluates AI agents on their ability to solve challenging system identification and control tasks typical in a quantum computing lab.
+
+<div class="qlb-intro-animation" style="max-width:800px;margin:0 auto 1.5rem">
+  <iframe src="/assets/images/posts/quantum-lab-bench/notebook-sketch-animation-white.html" title="Animation of an AI agent controlling a quantum system" sandbox="allow-scripts" style="display:block;width:100%;height:auto;aspect-ratio:1100 / 460;border:0"></iframe>
+</div>
+
 [*Disclaimer: AI use. Unlike 95% of the internet, I pride myself on not drowning you in AI slop. In this case, however, I find myself writing from parental leave, with both hands occupied 95% of the time holding and rocking a sleepless newborn. As a result, I am writing this post by dictating it to an AI agent, which is also taking care of some of the references, editing, etc. The post may therefore sound a bit less like me. Apologies, and please rest assured that all the main content is 100% human sourced.*]
 
 ## Results in a nutshell
@@ -74,11 +80,7 @@ Physics work is hard to generalise, but in my corner of the world - development 
 
 Suppose you're thrown into a quantum computing lab. A common task you might be given is something like this: "here are some knobs for controlling a qubit; give me a high-fidelity X gate". Crucially, you don't see or touch the qubit directly: all you can control is the signals you send down the cables, and all you can read is the zeros and ones coming out of the device. To do the quantum gate, you first need to figure out which frequency and amplitude to operate it - thus, you need to design a pulse sequence that gives you this information before synthesising a pulse sequence that implements the desired gate.
 
-In a nutshell, we're knob-twiddling robots like this one:
-
-<div class="qlb-intro-animation" style="max-width:800px;margin:0 auto 1.5rem">
-  <iframe src="/assets/images/posts/quantum-lab-bench/notebook-sketch-animation-white.html" title="Animation of an AI agent controlling a quantum system" sandbox="allow-scripts" style="display:block;width:100%;height:auto;aspect-ratio:1100 / 460;border:0"></iframe>
-</div>
+In a nutshell, we're knob-twiddling robots.
 
 While you can never see the qubit directly, you usually have some idea of what is in the box. Some of the time, you know the model of the system pretty much exactly, except for some parameters which you have to calibrate, like the exact detuning or drive amplitudes. I call this a **white-box situation**.
 
